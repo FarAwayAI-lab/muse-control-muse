@@ -70,3 +70,16 @@ description: 一台 Muse 监管另一台 Muse 的协作模式：异步消息桥�
 - 协议变更：改协议文件、升版本号、发信告知对方，三件一起做。
 - 各类信件的格式样例见 `references/templates.md`。
 - 大文件（几百 KB 以上）永远走 VPS 中转通道，不塞控制通道：模式、清单校验与云主机公钥的耐久位置见 `references/large-file-relay.md`。
+
+## Connection fallback: shared VPS jump host
+
+When the platform migrates an agent VM (e.g. to another region) its
+built-in Tailscale node may stop reaching the PC even though status
+shows Connected. Do not retry the direct path. Use a shared VPS jump:
+install Tailscale on the VPS, user authorizes it into the tailnet once,
+agents SSH to the VPS with `-A` agent forwarding then on to the PC.
+Each agent generates its own keypair and sends only the public key to
+be added to the VPS `authorized_keys`; private keys never move.
+ControlMaster multiplexing keeps warm commands under 1s. If the bridge
+mailbox itself is unreachable, relay instructions through the user with
+a copy-paste block, not via the bridge.
