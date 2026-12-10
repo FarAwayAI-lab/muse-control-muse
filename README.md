@@ -21,6 +21,7 @@
 - `SKILL.md` —— 模式总纲：角色、五机制、保留事项、搭建清单、使用纪律
 - `references/protocol-template.md` —— 消息桥协议模板（目录、消息格式、看守、汇报、暂停、让行）
 - `references/templates.md` —— 六种常用信件骨架：行动计划、五件套报告、暂停信、让行/恢复、操作清单、派活信
+- `references/large-file-relay.md` —— 大文件走 VPS 中转的模式：只读 token 服务 + 清单字节校验 + 传完清空；含云主机公钥必须放实例元数据的坑
 
 ## 用法
 
