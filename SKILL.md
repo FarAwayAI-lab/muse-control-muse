@@ -83,3 +83,8 @@ be added to the VPS `authorized_keys`; private keys never move.
 ControlMaster multiplexing keeps warm commands under 1s. If the bridge
 mailbox itself is unreachable, relay instructions through the user with
 a copy-paste block, not via the bridge.
+
+## 信箱积压审计与形象类派工顺序（2026-12-12 沉淀）
+
+- **桥收件箱不能只看门铃**：定期审计主管方收件箱里未归档回报的数量与最旧一封的年龄。回报已到但未归档/未同步，对人类等于「没消息」——曾出现执行方回报躺在收件箱数小时、人类反问为何没消息。watcher 正常与否以「积压为零且最旧年龄在分钟级」为准，不以进程活着为准。
+- **形象/设计类任务先拆解后画**：先交参考图逐张拆解表与设计表（设计语言、签名元素、配色成套、logo 融入位置），主管方批准后才许出图；没拆解就直接画，只学表面词，会连错多轮。审图门（脸锚、设计语言、禁项、放大裁切）全过才转人类，不达标打回并写明哪条设计语言没学到。
