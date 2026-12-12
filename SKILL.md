@@ -71,20 +71,11 @@ description: 一台 Muse 监管另一台 Muse 的协作模式：异步消息桥�
 - 各类信件的格式样例见 `references/templates.md`。
 - 大文件（几百 KB 以上）永远走 VPS 中转通道，不塞控制通道：模式、清单校验与云主机公钥的耐久位置见 `references/large-file-relay.md`。
 
-## Connection fallback: shared VPS jump host
-
-When the platform migrates an agent VM (e.g. to another region) its
-built-in Tailscale node may stop reaching the PC even though status
-shows Connected. Do not retry the direct path. Use a shared VPS jump:
-install Tailscale on the VPS, user authorizes it into the tailnet once,
-agents SSH to the VPS with `-A` agent forwarding then on to the PC.
-Each agent generates its own keypair and sends only the public key to
-be added to the VPS `authorized_keys`; private keys never move.
-ControlMaster multiplexing keeps warm commands under 1s. If the bridge
-mailbox itself is unreachable, relay instructions through the user with
-a copy-paste block, not via the bridge.
-
 ## 信箱积压审计与形象类派工顺序（2026-12-12 沉淀）
 
 - **桥收件箱不能只看门铃**：定期审计主管方收件箱里未归档回报的数量与最旧一封的年龄。回报已到但未归档/未同步，对人类等于「没消息」——曾出现执行方回报躺在收件箱数小时、人类反问为何没消息。watcher 正常与否以「积压为零且最旧年龄在分钟级」为准，不以进程活着为准。
 - **形象/设计类任务先拆解后画**：先交参考图逐张拆解表与设计表（设计语言、签名元素、配色成套、logo 融入位置），主管方批准后才许出图；没拆解就直接画，只学表面词，会连错多轮。审图门（脸锚、设计语言、禁项、放大裁切）全过才转人类，不达标打回并写明哪条设计语言没学到。
+
+## 主动盯桥与运营审批门（2026-12-13 沉淀）
+- **桥报主动汇报，不等人类追问**：执行方回报一到，主管方主动审核并汇报；人类问「回了吗」才去查桥，本身就是失职。积压审计（上节）与主动汇报是一件事的两面。
+- **运营类派单先方案后执行**：账号运营/变现/文案类任务，执行方先交运营、变现、文案三方案，且变现方案必须附市场调研与真实案例（同类账号粉丝量、变现方式、报价、案例链接）证明能赚钱；无调研无案例的方案不算可批。人类审批通过前不落号、不发布、不开始运营；已在跑的平台可被一令冻结（停发/停互动/不改资料，原样保留）。
